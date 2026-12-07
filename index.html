@@ -5623,7 +5623,11 @@
       list.innerHTML = articles.map(function (a, i) {
         var titre = escapeHtml(a.titre);
         var extrait = escapeHtml(a.extrait);
-        var contenu = escapeHtml(a.contenu);
+        // Les liens vers une page du site (ex. article complet avec comparateur)
+        // deviennent cliquables ; les autres URL restent du texte simple.
+        var contenu = escapeHtml(a.contenu).replace(/https:\/\/dimz-copilote\.com\/[^\s<"']*/g, function (u) {
+          return '<a href="' + u + '">' + (/\.html/.test(u) ? 'Lire l\'article complet' : u) + '</a>';
+        });
         var img = a.image_url ? '<img class="article-card-img" src="' + a.image_url + '" alt="" loading="lazy">' : '';
         return '<article class="article-card" id="article-' + i + '">' + img +
           '<div class="article-card-body">' +

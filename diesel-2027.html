@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le diesel est-il encore une bonne affaire en 2027 ? | DIMZ - Mon Copilote Auto</title>
+<meta name="description" content="Essence ou diesel en 2027 ? Comparatif concret entre une Peugeot 208 1.2 et une 208 1.4 HDi : consommation sur autoroute, entretien, prix d'achat, ZFE, et un comparateur pour calculer votre économie.">
+<link rel="canonical" href="https://dimz-copilote.com/diesel-2027.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Le diesel est-il encore une bonne affaire en 2027 ?">
+<meta property="og:description" content="Comparatif essence / diesel et calculateur d'économie, par DIMZ - Mon Copilote Auto.">
+<meta property="og:url" content="https://dimz-copilote.com/diesel-2027.html">
+<meta property="og:image" content="https://dimz-copilote.com/img/articles/diesel-2027-slide-1.jpg">
+<link rel="icon" href="img/logo-dimz-mark-blue.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--noir:#10141c;--bleu-nuit:#0e2a55;--bleu-vif:#2861d8;--bg:#f6f7fa;--raised:#fff;--tint:#eef1f7;--ink:#10141c;--soft:#5b6472;--line:#e2e6ed;--vert:#1a7a44;
+    --display:"Overpass",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --shadow:0 1px 0 rgba(16,20,28,.04),0 20px 34px -22px rgba(16,20,28,.28)}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.65}
+  a{color:var(--bleu-vif)}
+  header.top{background:var(--raised);border-bottom:1px solid var(--line)}
+  header.top .in{max-width:760px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between}
+  header.top img{height:44px;width:auto;display:block}
+  header.top a.back{font:600 14px var(--display);text-decoration:none}
+  main{max-width:760px;margin:0 auto;padding:32px 20px 64px}
+  .label{display:inline-block;font:700 12px var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--bleu-vif);margin-bottom:8px}
+  h1{font:800 clamp(1.9rem,1.4rem + 2.4vw,2.7rem)/1.15 var(--display);color:var(--bleu-nuit);margin:0 0 12px}
+  .meta{color:var(--soft);font-size:14px;margin:0 0 24px}
+  .lead{font-size:1.12rem;color:var(--ink)}
+  .cover{display:block;width:100%;max-width:420px;margin:24px auto;border-radius:20px;box-shadow:var(--shadow)}
+  h2{font:800 1.45rem/1.25 var(--display);color:var(--bleu-nuit);margin:40px 0 10px}
+  h2 span{color:var(--bleu-vif)}
+  .card{background:var(--raised);border:1px solid var(--line);border-radius:16px;padding:18px 20px;box-shadow:var(--shadow);margin:16px 0}
+  table{width:100%;border-collapse:collapse;font-size:15px}
+  th,td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:left}
+  tr:last-child td{border-bottom:0}
+  th{color:var(--soft);font-weight:600}
+  td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+  .best{color:var(--vert);font-weight:700}
+  .note{font-size:13px;color:var(--soft)}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+  .stats .card{margin:0}
+  .stats b{display:block;font:800 2.2rem/1 var(--display);color:var(--bleu-vif)}
+  ul.check{padding-left:0;list-style:none}
+  ul.check li{padding:6px 0 6px 26px;position:relative}
+  ul.check li::before{content:"";position:absolute;left:4px;top:15px;width:10px;height:10px;border-radius:3px;background:var(--bleu-vif)}
+  /* comparateur */
+  #comparateur{scroll-margin-top:20px;background:linear-gradient(160deg,var(--bleu-nuit),#0a1d3d);color:#fff;border-radius:22px;padding:24px 22px;margin:44px 0 16px}
+  #comparateur h2{color:#fff;margin-top:0}
+  #comparateur p{color:#cfd8ea;margin-top:0}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+  label{display:flex;flex-direction:column;gap:5px;font-size:13px;color:#cfd8ea}
+  input{font:600 16px var(--sans);color:var(--ink);background:#fff;border:0;border-radius:10px;padding:10px 12px;width:100%}
+  .km{grid-column:1/-1}
+  .km output{font:800 1.3rem var(--display);color:#fff}
+  input[type=range]{padding:0;background:transparent;accent-color:var(--bleu-vif)}
+  .res{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:18px}
+  .res div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:12px}
+  .res small{color:#cfd8ea;font-size:12px;display:block}
+  .res b{font:800 1.4rem var(--display);font-variant-numeric:tabular-nums}
+  .res .hi{background:var(--bleu-vif);border-color:var(--bleu-vif)}
+  .verdict{margin:14px 0 0;font-weight:600;color:#fff}
+  .cta{background:var(--raised);border:1px solid var(--line);border-radius:18px;padding:22px;text-align:center;margin-top:32px;box-shadow:var(--shadow)}
+  .btn{display:inline-block;background:var(--bleu-vif);color:#fff;text-decoration:none;font:700 16px var(--display);padding:12px 22px;border-radius:999px;margin-top:6px}
+  .sources{font-size:13px;color:var(--soft);margin-top:36px;border-top:1px solid var(--line);padding-top:16px}
+  .sources li{margin:4px 0}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <a href="/" aria-label="Accueil DIMZ"><img src="img/logo-dimz.png" alt="DIMZ - Mon Copilote Auto"></a>
+  <a class="back" href="/#actus">← Toutes les actualités</a>
+</div></header>
+
+<main>
+  <article>
+    <span class="label">Actualités · Conseil achat</span>
+    <h1>Le diesel est-il encore une bonne affaire en 2027 ?</h1>
+    <p class="meta">Par votre copilote DIMZ · 7 décembre 2026</p>
+    <p class="lead">On le dit condamné, pourtant le diesel n'est pas mort. Tout dépend de votre façon de rouler. Pour y voir clair, on compare deux Peugeot 208 de 2014 : une <b>1.2 VTi 82 essence</b> et une <b>1.4 HDi 68 diesel</b>.</p>
+    <img class="cover" src="img/articles/diesel-2027-slide-1.jpg" alt="Le diesel est-il encore une bonne affaire en 2027 ?" width="1080" height="1350">
+
+    <h2>1. Sur autoroute : <span>plus vous roulez, plus vous économisez</span></h2>
+    <p>Le gazole coûte plus cher au litre que l'essence, mais le diesel consomme nettement moins à vitesse stabilisée. Sur autoroute, l'écart joue en sa faveur.</p>
+    <div class="card">
+      <table>
+        <tr><th>À 130 km/h</th><th class="n">208 1.2 VTi</th><th class="n">208 1.4 HDi</th></tr>
+        <tr><td>Consommation réelle estimée</td><td class="n">≈ 6,5 L/100</td><td class="n">≈ 5,0 L/100</td></tr>
+        <tr><td>Prix moyen du carburant</td><td class="n">1,92 €/L</td><td class="n">2,05 €/L</td></tr>
+        <tr><td>Coût aux 100 km</td><td class="n">12,47 €</td><td class="n best">10,24 €</td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <table>
+        <tr><th>Kilomètres par an</th><th class="n">10 000</th><th class="n">20 000</th><th class="n">30 000</th></tr>
+        <tr><td>Économie avec le diesel</td><td class="n">≈ 220 €</td><td class="n">≈ 450 €</td><td class="n best">≈ 670 €</td></tr>
+      </table>
+    </div>
+    <p class="note">Consommations réelles estimées à 130 km/h (les valeurs constructeur sur route sont de 3,9 et 3,5 L/100 km). Prix moyens en station au 6 décembre 2026.</p>
+
+    <h2>2. L'entretien : <span>un diesel demande plus d'attention</span></h2>
+    <p>Un moteur diesel embarque des pièces que l'essence n'a pas, ou qu'elle sollicite moins :</p>
+    <ul class="check">
+      <li>filtre à particules et vanne EGR, selon les versions ;</li>
+      <li>injecteurs et turbo plus sollicités ;</li>
+      <li>un encrassement rapide si la voiture ne fait que des petits trajets.</li>
+    </ul>
+    <p>Un diesel qui ne roule qu'en ville peut vite coûter plus cher à l'atelier qu'il ne fait gagner à la pompe.</p>
+
+    <h2>3. Le prix d'achat : <span>le diesel d'occasion baisse</span></h2>
+    <div class="stats">
+      <div class="card"><b>−6 %</b>sur le prix des diesel d'occasion en un an</div>
+      <div class="card"><b>−8 %</b>de remise souvent nécessaire pour vendre</div>
+    </div>
+    <p>Les vendeurs de diesel ont du mal à trouver preneur et les délais de vente s'allongent. Pour l'acheteur, c'est une bonne nouvelle : <b>c'est le moment de négocier.</b></p>
+
+    <h2>4. Les ZFE : <span>seuls les diesel d'avant 2011 sont visés</span></h2>
+    <p>Dans les ZFE les plus strictes (Paris, Lyon), les restrictions touchent les diesel Crit'Air 3, c'est-à-dire immatriculés avant 2011. Une 208 HDi de 2014 est Crit'Air 2 : elle peut circuler.</p>
+    <p>Les règles restent figées pour l'instant. Le Conseil constitutionnel a censuré la suppression des ZFE le 21 mai 2026, et le nouveau vote d'octobre n'a pas abouti.</p>
+
+    <section id="comparateur" aria-labelledby="comp-title">
+      <h2 id="comp-title">Comparateur : combien le diesel vous ferait-il économiser ?</h2>
+      <p>Réglez votre kilométrage annuel. Les consommations et les prix sont modifiables.</p>
+      <div class="grid">
+        <label class="km">Kilomètres par an : <output id="km-out">20 000 km</output>
+          <input type="range" id="km" min="2000" max="50000" step="1000" value="20000"></label>
+        <label>Conso essence (L/100 km)<input type="number" id="ce" value="6.5" min="0" step="0.1" inputmode="decimal"></label>
+        <label>Conso diesel (L/100 km)<input type="number" id="cd" value="5.0" min="0" step="0.1" inputmode="decimal"></label>
+        <label>Prix essence (€/L)<input type="number" id="pe" value="1.919" min="0" step="0.01" inputmode="decimal"></label>
+        <label>Prix gazole (€/L)<input type="number" id="pd" value="2.047" min="0" step="0.01" inputmode="decimal"></label>
+      </div>
+      <div class="res">
+        <div><small>Carburant par an, essence</small><b id="r-e">–</b></div>
+        <div><small>Carburant par an, diesel</small><b id="r-d">–</b></div>
+        <div class="hi"><small style="color:#fff">Économie par an</small><b id="r-s">–</b></div>
+        <div><small>Économie sur 5 ans</small><b id="r-5">–</b></div>
+      </div>
+      <p class="verdict" id="verdict"></p>
+    </section>
+    <p class="note">Le calcul compare uniquement le carburant. Il n'inclut ni l'entretien, ni l'assurance, ni la revente.</p>
+
+    <div class="cta">
+      <p style="margin:0 0 6px;font:700 1.15rem var(--display);color:var(--bleu-nuit)">Essence ou diesel, on vous aide à choisir la bonne voiture.</p>
+      <p style="margin:0 0 10px;color:var(--soft)">Votre copilote analyse votre usage, le marché et l'historique du véhicule avant que vous achetiez.</p>
+      <a class="btn" href="/#projet">Décrire mon projet</a>
+    </div>
+
+    <div class="sources">
+      <b>Sources</b>
+      <ul>
+        <li>Prix moyens des carburants au 6 décembre 2026 : fuel-prices.eu, d'après prix-carburants.gouv.fr</li>
+        <li>Valeurs constructeur des 208 1.2 VTi 82 et 1.4 HDi 68 de 2014 : Automobile Magazine, Zoomcar</li>
+        <li>Baisse de 6 % des prix du diesel d'occasion : RMC, d'après La Centrale (novembre 2026)</li>
+        <li>Remise d'au moins 8 % pour vendre un diesel : Automobile Magazine</li>
+        <li>ZFE : décision n° 2026-903 DC du Conseil constitutionnel, 21 mai 2026</li>
+      </ul>
+    </div>
+  </article>
+</main>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  function n(id){return parseFloat(String($(id).value).replace(',','.'))||0}
+  function eur(v){return Math.round(v).toLocaleString('fr-FR')+' €'}
+  function calc(){
+    var km=n('km'),e=km/100*n('ce')*n('pe'),d=km/100*n('cd')*n('pd'),s=e-d;
+    $('km-out').textContent=km.toLocaleString('fr-FR')+' km';
+    $('r-e').textContent=eur(e);$('r-d').textContent=eur(d);
+    $('r-s').textContent=(s<0?'−':'')+eur(Math.abs(s));
+    $('r-5').textContent=(s<0?'−':'')+eur(Math.abs(s*5));
+    $('verdict').textContent = s<=0 ? "Avec ces chiffres, l'essence revient moins cher à la pompe."
+      : s<150 ? "Le gain est faible : l'entretien d'un diesel peut l'effacer."
+      : "Le diesel devient intéressant, à condition de rouler surtout sur route.";
+  }
+  ['km','ce','cd','pe','pd'].forEach(function(id){$(id).addEventListener('input',calc)});
+  calc();
+})();
+</script>
+</body>
+</html>
