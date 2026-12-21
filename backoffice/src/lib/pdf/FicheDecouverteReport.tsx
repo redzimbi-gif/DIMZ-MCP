@@ -13,9 +13,7 @@ interface Props {
   clientNom: string;
 }
 
-const DEFAULT_INTRO =
-  "Votre copilote a bien étudié votre projet et a fait le tour du marché pour vous. Voici ce qu'il en " +
-  "retient, sans détour.";
+const DEFAULT_INTRO = "Votre copilote a fait le tour du marché pour vous. Voici ce qu'il en retient.";
 
 export function FicheDecouverteReport({ vehicules, commentaire, dossierReference, clientNom }: Props) {
   return (
