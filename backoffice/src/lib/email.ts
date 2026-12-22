@@ -2,6 +2,14 @@ import "server-only";
 
 const RESEND_API_URL = "https://api.resend.com/emails";
 
+// Expéditeur vérifié chez Resend. EMAIL_FROM reste la valeur de référence,
+// mais une adresse dont le domaine n'est pas vérifié fait répondre 403 et
+// l'email disparaît sans bruit : vécu côté Edge Functions avec un « e »
+// manquant (dimz-copilot.com au lieu de dimz-copilote.com). D'où le repli
+// ci-dessous, plutôt que l'ancien défaut onboarding@resend.dev, qui n'était
+// de toute façon pas une adresse à nous.
+const EXPEDITEUR_VERIFIE = "DIMZ - Mon Copilote Auto <contact@dimz-copilote.com>";
+
 // Domaine stable du back-office en production. En dur ici plutôt qu'en
 // variable d'environnement : VERCEL_URL change à chaque déploiement, et des
 // liens envoyés par email (suivi client, retour de paiement Stripe) doivent
@@ -42,15 +50,15 @@ export async function sendEmail(params: SendEmailParams): Promise<{ ok: boolean;
     return { ok: false, error: "Service d'email non configuré (RESEND_API_KEY manquante)." };
   }
 
-  try {
-    const res = await fetch(RESEND_API_URL, {
+  const poster = (from: string) =>
+    fetch(RESEND_API_URL, {
       method: "POST",
       headers: {
         Authorization: `Bearer ${apiKey}`,
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        from: process.env.EMAIL_FROM || "DIMZ - Mon Copilote Auto <onboarding@resend.dev>",
+        from,
         to: params.to,
         reply_to: params.replyTo,
         subject: params.subject,
@@ -58,6 +66,20 @@ export async function sendEmail(params: SendEmailParams): Promise<{ ok: boolean;
         attachments: params.attachments,
       }),
     });
+
+  try {
+    const configure = process.env.EMAIL_FROM?.trim();
+    let res = await poster(configure || EXPEDITEUR_VERIFIE);
+
+    // 403 = expéditeur refusé (domaine non vérifié chez Resend). On réessaie
+    // une fois depuis l'expéditeur vérifié plutôt que de perdre l'email.
+    if (res.status === 403 && configure && configure !== EXPEDITEUR_VERIFIE) {
+      console.error(
+        "Expéditeur EMAIL_FROM refusé par Resend (403), repli sur l'expéditeur vérifié:",
+        await res.text().catch(() => "")
+      );
+      res = await poster(EXPEDITEUR_VERIFIE);
+    }
 
     if (!res.ok) {
       const body = await res.text().catch(() => "");

@@ -56,6 +56,38 @@ function jsonResponse(body: unknown, status = 200) {
 
 // Emails via l'API Resend en appel HTTP direct (pas de SDK, pour rester un
 // fichier autonome déployable tel quel comme Edge Function Deno).
+// ---------------------------------------------------------------------------
+// Expéditeur des emails. EMAIL_FROM reste la valeur de référence, mais une
+// adresse dont le domaine n'est pas vérifié chez Resend fait répondre 403 et
+// l'email disparaît sans bruit : vécu en vrai avec un « e » manquant dans
+// EMAIL_FROM (dimz-copilot.com au lieu de dimz-copilote.com), qui a fait taire
+// pendant des semaines les alertes de nouvelles demandes *et* les confirmations
+// envoyées aux clients. D'où un repli sur l'expéditeur vérifié : mieux vaut un
+// email parti d'une autre adresse à nous qu'un email jamais parti.
+// ---------------------------------------------------------------------------
+const EXPEDITEUR_VERIFIE = "DIMZ - Mon Copilote Auto <contact@dimz-copilote.com>";
+
+async function envoyerViaResend(apiKey: string, contenu: Record<string, unknown>): Promise<Response> {
+  const poster = (from: string) =>
+    fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ ...contenu, from }),
+    });
+
+  const configure = Deno.env.get("EMAIL_FROM")?.trim();
+  if (!configure || configure === EXPEDITEUR_VERIFIE) return poster(EXPEDITEUR_VERIFIE);
+
+  const res = await poster(configure);
+  if (res.status !== 403) return res;
+
+  console.error(
+    "Expéditeur EMAIL_FROM refusé par Resend (403), repli sur l'expéditeur vérifié:",
+    await res.text().catch(() => "")
+  );
+  return poster(EXPEDITEUR_VERIFIE);
+}
+
 async function sendTrackingEmail(params: {
   to: string;
   prenom: string | null;
@@ -105,18 +137,13 @@ async function sendTrackingEmail(params: {
 </html>`;
 
   try {
-    const res = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
-      body: JSON.stringify({
-        from: Deno.env.get("EMAIL_FROM") || "DIMZ <onboarding@resend.dev>",
-        to: params.to,
-        subject:
-          params.dossiers.length > 1
-            ? "Vos dossiers DIMZ"
-            : `Votre dossier DIMZ (${params.dossiers[0].reference})`,
-        html,
-      }),
+    const res = await envoyerViaResend(apiKey, {
+      to: params.to,
+      subject:
+        params.dossiers.length > 1
+          ? "Vos dossiers DIMZ"
+          : `Votre dossier DIMZ (${params.dossiers[0].reference})`,
+      html,
     });
     if (!res.ok) {
       const detail = await res.text().catch(() => "");
