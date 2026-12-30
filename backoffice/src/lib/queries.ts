@@ -648,6 +648,12 @@ export async function listNotifications() {
 // ---------------------------------------------------------------------------
 // Comptabilité : convoyages réalisés hors plateforme DIMZ
 // ---------------------------------------------------------------------------
+export const CONVOYAGES_EXTERNES_PAR_PAGE = 25;
+
+// Taux de cotisations URSSAF (auto-entrepreneur, prestations de services) :
+// la part due se calcule en prenant ce pourcentage du gain de prestation.
+export const URSSAF_TAUX = 0.21;
+
 export async function listConvoyagesExternes(from?: string, to?: string) {
   const db = createAdminClient();
   let query = db.from("convoyages_externes").select("*");
@@ -657,6 +663,63 @@ export async function listConvoyagesExternes(from?: string, to?: string) {
     .order("date_convoyage", { ascending: false, nullsFirst: false })
     .order("created_at", { ascending: false });
   return (data ?? []) as ConvoyageExterne[];
+}
+
+// Les totaux affichés en haut de la page comptabilité portent sur toute la
+// période filtrée, pas sur la page affichée : ils sont donc calculés à part,
+// sur une sélection réduite aux deux montants, pendant que `rows` ne ramène
+// que les 25 lignes de la page demandée.
+export async function listConvoyagesExternesPage(
+  from?: string,
+  to?: string,
+  page = 1
+) {
+  const db = createAdminClient();
+  const pageCourante = Math.max(1, page);
+  const debut = (pageCourante - 1) * CONVOYAGES_EXTERNES_PAR_PAGE;
+
+  const periode = <T,>(query: T): T => {
+    let q = query as any;
+    if (from) q = q.gte("date_convoyage", from);
+    if (to) q = q.lte("date_convoyage", to);
+    return q as T;
+  };
+
+  const [{ data, count }, { data: montants }] = await Promise.all([
+    periode(
+      db
+        .from("convoyages_externes")
+        .select("*", { count: "exact" })
+        .order("date_convoyage", { ascending: false, nullsFirst: false })
+        .order("created_at", { ascending: false })
+        .range(debut, debut + CONVOYAGES_EXTERNES_PAR_PAGE - 1)
+    ),
+    periode(db.from("convoyages_externes").select("total_prestation, frais")),
+  ]);
+
+  const total = count ?? 0;
+  const totalPrestation = (montants ?? []).reduce(
+    (somme: number, c: any) => somme + Number(c.total_prestation ?? 0),
+    0
+  );
+  const totalFrais = (montants ?? []).reduce(
+    (somme: number, c: any) => somme + Number(c.frais ?? 0),
+    0
+  );
+  const totalGain = totalPrestation - totalFrais;
+
+  return {
+    rows: (data ?? []) as ConvoyageExterne[],
+    total,
+    page: pageCourante,
+    pages: Math.max(1, Math.ceil(total / CONVOYAGES_EXTERNES_PAR_PAGE)),
+    totaux: {
+      prestation: totalPrestation,
+      frais: totalFrais,
+      gain: totalGain,
+      urssaf: totalGain * URSSAF_TAUX,
+    },
+  };
 }
 
 export async function listFactures() {
